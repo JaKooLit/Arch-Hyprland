@@ -40,7 +40,7 @@ hypr_package=(
   slurp 
   swappy 
   swaync 
-  swww
+  awww
   unzip # needed later
   wallust 
   waybar
@@ -123,5 +123,13 @@ printf "\n%s - Installing ${SKY_BLUE}KooL's Hyprland necessary packages${RESET} 
 for PKG1 in "${hypr_package[@]}" "${hypr_package_2[@]}" "${Extra[@]}"; do
   install_package "$PKG1" "$LOG"
 done
+
+# Compatibility symlinks: Arch renamed swww -> awww (binaries awww, awww-daemon).
+# Dotfile scripts still call swww/swww-daemon, so alias them via /usr/local/bin.
+if command -v awww &>/dev/null && ! command -v swww &>/dev/null; then
+  printf "\n%s - Creating ${SKY_BLUE}swww -> awww${RESET} compatibility symlinks \n" "${NOTE}"
+  sudo ln -sf /usr/bin/awww /usr/local/bin/swww 2>&1 | tee -a "$LOG"
+  sudo ln -sf /usr/bin/awww-daemon /usr/local/bin/swww-daemon 2>&1 | tee -a "$LOG"
+fi
 
 printf "\n%.0s" {1..2}

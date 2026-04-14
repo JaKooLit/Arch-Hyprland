@@ -114,7 +114,7 @@ packages=(
     "slurp" "screenshot tool" "off"
     "swappy" "screenshot tool" "off"
     "swaync" "notification agent" "off"
-    "swww" "wallpaper engine" "off"
+    "awww" "wallpaper engine" "off"
     "thunar" "File Manager" "off"
     "thunar-archive-plugin" "Archive Plugin" "off"
     "thunar-volman" "Volume Management" "off"
@@ -240,8 +240,8 @@ done
 
 printf "\n%.0s" {1..1}
 printf "\n%s${SKY_BLUE}Attempting to remove locally installed packages${RESET}\n" "${NOTE}"
-for file in ags pokemon-colorscripts; do
-    if [ -f "/usr/local/bin/$file" ]; then
+for file in ags pokemon-colorscripts swww swww-daemon; do
+    if [ -e "/usr/local/bin/$file" ]; then
         sudo rm "/usr/local/bin/$file"
         echo "$file removed."
     fi
