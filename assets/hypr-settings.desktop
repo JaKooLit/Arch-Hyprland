@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Hypr Settings
+Comment=Hyprland settings control center
+Exec=hypr-settings
+Icon=hypr-settings
+Categories=Settings;DesktopSettings;
+Terminal=false
+StartupWMClass=Hypr Settings
+Keywords=hyprland;settings;config;wayland;

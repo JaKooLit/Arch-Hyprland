@@ -123,6 +123,7 @@ execute_script() {
 
 ## Default values for the options (will be overwritten by preset file if available)
 gtk_themes="OFF"
+hypr_settings="OFF"
 bluetooth="OFF"
 thunar="OFF"
 quickshell="OFF"
@@ -136,6 +137,7 @@ dots="OFF"
 input_group="OFF"
 nvidia="OFF"
 nouveau="OFF"
+
 
 # Function to load preset file
 load_preset() {
@@ -260,6 +262,7 @@ fi
 # Add the remaining static options
 options_command+=(
     "gtk_themes" "Install GTK themes? (required for Dark/Light function)" "OFF"
+    "hypr_settings" "Install Hypr Settings GUI?" "OFF"
     "bluetooth" "Do you want script to configure Bluetooth?" "OFF"
     "thunar" "Do you want Thunar file manager to be installed?" "OFF"
     "quickshell" "Install quickshell for Desktop-Like Overview?" "OFF"
@@ -387,6 +390,10 @@ for option in "${options[@]}"; do
                 echo "${INFO} Installing and configuring ${SKY_BLUE}SDDM...${RESET}" | tee -a "$LOG"
                 execute_script "sddm.sh"
             fi
+            ;;
+        hypr_settings)
+            echo "${INFO} Installing ${SKY_BLUE}Hypr Settings GUI...${RESET}" | tee -a "$LOG"
+            execute_script "hypr-setting.sh"
             ;;
         nvidia)
             echo "${INFO} Configuring ${SKY_BLUE}nvidia stuff${RESET}" | tee -a "$LOG"
